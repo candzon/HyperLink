@@ -4,41 +4,12 @@
 
     <body class="index-page">
         <main class="main">
-            <!-- Courses Hero Section -->
-            <section id="courses-hero" class="courses-hero section light-background">
-                <div class="hero-content">
-                    <div class="container">
-                        <div class="row align-items-center">
-
-                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-                                <div class="hero-text">
-                                    <h1>Satu Akses untuk Semua Kebutuhan Departemen</h1>
-                                    <p style="text-align: justify; padding-right: 10px">Selamat datang di Hyperlink, portal internal perusahaan yang menyatukan seluruh
-                                        tautan penting dari setiap departemen. Dirancang untuk memudahkan kolaborasi,
-                                        mempercepat akses, dan meningkatkan efisiensi kerja di seluruh unit.</p>
-                                </div>
-                            </div>
-
-                            <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
-                                <div class="hero-image">
-                                    <div class="main-image">
-                                        <img src="assets/img/bg/dashboard-bg.jpeg"class="img-fluid">
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </section><!-- /Courses Hero Section -->
-
             <!-- Course Categories Section -->
             <section id="course-categories" class="course-categories section">
 
                 <!-- Section Title -->
                 <div class="container section-title" data-aos="fade-up">
-                    <h2>Department Categories</h2>
+                    <h2>Kategori PRTL</h2>
                 </div><!-- End Section Title -->
 
                 <div class="container" data-aos="fade-up" data-aos-delay="100">

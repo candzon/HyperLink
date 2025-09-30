@@ -8,9 +8,9 @@
         }
     </style>
 
-    <div
+    {{-- <div
         style="min-height: 100vh; margin: 0; padding: 0; background-image: url('{{ asset('assets/img/bg/blog-post-1.webp') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; filter: blur(8px); position: fixed; width: 100%; height: 100%; z-index: -1;">
-    </div>
+    </div> --}}
     <div style="margin: 0; padding: 0;">
         <div class="container mt-4 bg-transparent" style="position: relative; z-index: 1;">
             {{-- Judul Halaman --}}
