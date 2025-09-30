@@ -1,42 +1,75 @@
 @extends('layouts.app')
 
 @section('content')
+    <style>
+        .bdr {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    </style>
 
-    <body class="index-page">
-        <main class="main">
-            <!-- Course Categories Section -->
-            <section id="course-categories" class="course-categories section">
+    {{-- <div
+        style="min-height: 100vh; margin: 0; padding: 0; background-image: url('{{ asset('assets/img/bg/blog-post-1.webp') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; filter: blur(8px); position: fixed; width: 100%; height: 100%; z-index: -1;">
+    </div> --}}
+    <div style="margin: 0; padding: 0;">
+        <div class="container mt-4 bg-transparent" style="position: relative; z-index: 1;">
+            {{-- Judul Halaman --}}
+            <h2 class="mb-4 text-center" style="font-weight: 700; font-size: 24px;">
+                @if ($department)
+                    <a class="text-decoration-none text-dark font-weight-bold""
+                        href="{{ route('links.byDepartment', ['slug' => $department->slug]) }}">{{ $department->name }}</a>
+                @else
+                    PRTL Link
+                @endif
+            </h2>
 
-                <!-- Section Title -->
-                <div class="container section-title" data-aos="fade-up">
-                    <h2>Kategori PRTL</h2>
-                </div><!-- End Section Title -->
-
-                <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-                    <div class="row g-4">
-                        {{-- Menampilkan daftar kategori departemen yang tersedia. --}}
-                        @foreach ($departments as $index => $department)
-                            @php
-                                $aosDelay = 100 + $index * 50;
-                            @endphp
-                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6" data-aos="zoom-in"
-                                data-aos-delay="{{ $aosDelay }}">
-                                <a href="{{ route('links.byDepartment', $department->slug) }}" class="category-card">
-                                    <div class="category-icon" style="background: {{ $department->bg_gradient }};">
-                                        {{-- Menampilkan ikon departemen. --}}
-                                        <i class="{{ $department->icon }}"></i>
-                                    </div>
-                                    <h5>{{ $department->name }}</h5>
-                                    <span class="course-count">{{ $department->link_count }} Links</span>
-                                </a>
-                            </div>
-                        @endforeach
-                    </div>
-
+            {{-- Table Links --}}
+            <div class="row">
+                <div class="my-4 d-flex justify-content-end align-items-center">
+                    <form id="search-form" method="GET" action="{{ route('dashboard') }}" class="d-flex" role="search"
+                        style="max-width: 400px;">
+                        <input type="text" name="search" value="{{ $search ?? '' }}" class="form-control me-2"
+                            placeholder="Search links...">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
                 </div>
+                <div class=" table-responsive">
+                    <table class=" bdr table table-bordered table-striped table-md align-middle">
+                        <thead class="table-light text-center">
+                            <tr>
+                                <th class="small">No</th>
+                                <th class="small">Link Name</th>
+                                <th class="small">URL</th>
+                                {{-- <th class="small">Created At</th> --}}
+                            </tr>
+                        </thead>
+                        <tbody class="text-center table-group-divider">
+                            @forelse ($links as $link)
+                                <tr>
+                                    <td class="small">{{ ($links->currentPage() - 1) * $links->perPage() + $loop->iteration }}</td>
+                                    <td class="small">{{ ucwords($link->name) }}</td>
+                                    <td class="small">
+                                        <a href="{{ $link->url }}" class="text-dark text-decoration-underline"
+                                            target="_blank">
+                                            {{ $link->url }}
+                                        </a>
+                                    </td>
+                                    {{-- <td class="small">{{ $link->created_at->format('d M Y') }}</td> --}}
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center small">No links found.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>{{-- End Table Links --}}
 
-            </section><!-- /Course Categories Section -->
-        </main>
-    </body>
+            {{-- Pagination --}}
+            <div class="mt-4">
+                {{ $links->links() }}
+            </div>
+        </div>
+    </div>
 @endsection
