@@ -48,7 +48,7 @@
                         <tbody class="text-center table-group-divider">
                             @forelse ($links as $link)
                                 <tr>
-                                    <td class="small">{{ $loop->iteration }}</td>
+                                    <td class="small">{{ ($links->currentPage() - 1) * $links->perPage() + $loop->iteration }}</td>
                                     <td class="small">{{ ucwords($link->name) }}</td>
                                     <td class="small">
                                         <a href="{{ $link->url }}" class="text-dark text-decoration-underline"
